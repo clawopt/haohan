@@ -1,19 +1,45 @@
-import { januaryEntities, januaryEvents, januarySources } from './january1937'
-import { februaryEvents, februarySources } from './february1937'
-import { marchEvents, marchSources } from './march1937'
-import { aprilEvents, aprilSources } from './april1937'
-import { mayEvents, maySources } from './may1937'
-import { juneEvents, juneSources } from './june1937'
-import { julyEvents, julySources } from './july1937'
-import { augustEvents, augustSources } from './august1937'
-import { septemberEvents, septemberSources } from './september1937'
-import { octoberEvents, octoberSources } from './october1937'
-import { novemberEvents, novemberSources } from './november1937'
-import { decemberEvents, decemberSources } from './december1937'
-import { december1936Events, december1936Sources } from './december1936'
-import { november1936Events, november1936Sources } from './november1936'
-import { october1936Events, october1936Sources } from './october1936'
-import { september1936Events, september1936Sources } from './september1936'
+import { events1936, sources1936, entities1936 } from './years/1936'
+import { events1937, sources1937, entities1937 } from './years/1937'
+import { events1938, sources1938, entities1938 } from './years/1938'
+import { events1939, sources1939, entities1939 } from './years/1939'
+import { events1940, sources1940, entities1940 } from './years/1940'
+import { events1941, sources1941, entities1941 } from './years/1941'
+import { events1942, sources1942, entities1942 } from './years/1942'
+import { events1943, sources1943, entities1943 } from './years/1943'
+import { events1944, sources1944, entities1944 } from './years/1944'
+import { events1945, sources1945, entities1945 } from './years/1945'
+import { events1949, sources1949, entities1949 } from './years/1949'
+import { yearCountryOrder } from './yearCountries'
+import { events1910, sources1910, entities1910 } from './years/1910'
+import { events1911, sources1911, entities1911 } from './years/1911'
+import { events1912, sources1912, entities1912 } from './years/1912'
+import { events1913, sources1913, entities1913 } from './years/1913'
+import { events1914, sources1914, entities1914 } from './years/1914'
+import { events1915, sources1915, entities1915 } from './years/1915'
+import { events1916, sources1916, entities1916 } from './years/1916'
+import { events1917, sources1917, entities1917 } from './years/1917'
+import { events1918, sources1918, entities1918 } from './years/1918'
+import { events1919, sources1919, entities1919 } from './years/1919'
+import { events1920, sources1920, entities1920 } from './years/1920'
+import { events1921, sources1921, entities1921 } from './years/1921'
+import { events1922, sources1922, entities1922 } from './years/1922'
+import { events1923, sources1923, entities1923 } from './years/1923'
+import { events1924, sources1924, entities1924 } from './years/1924'
+import { events1925, sources1925, entities1925 } from './years/1925'
+import { events1926, sources1926, entities1926 } from './years/1926'
+import { events1927, sources1927, entities1927 } from './years/1927'
+import { events1928, sources1928, entities1928 } from './years/1928'
+import { events1929, sources1929, entities1929 } from './years/1929'
+import { events1930, sources1930, entities1930 } from './years/1930'
+import { events1931, sources1931, entities1931 } from './years/1931'
+import { events1932, sources1932, entities1932 } from './years/1932'
+import { events1933, sources1933, entities1933 } from './years/1933'
+import { events1934, sources1934, entities1934 } from './years/1934'
+import { events1935, sources1935, entities1935 } from './years/1935'
+import { events1946, sources1946, entities1946 } from './years/1946'
+import { events1947, sources1947, entities1947 } from './years/1947'
+import { events1948, sources1948, entities1948 } from './years/1948'
+import { events1950, sources1950, entities1950 } from './years/1950'
 import { attachTopicTags } from './topics'
 import { biographySources, personProfiles } from './personProfiles'
 import { personBiographies, personBiographyReferences, personBiographySources } from './personBiographies'
@@ -21,8 +47,8 @@ import { januaryPeople, januaryPeopleAliases, januaryPeopleSources } from './jan
 export { topicLabel, topicTags } from './topics'
 export type { TopicTag } from './topics'
 
-export type Category = '战役' | '军事' | '政治' | '经济' | '外交' | '文化' | '社会'
-export type CountryId = 'china' | 'britain' | 'germany' | 'japan' | 'korea' | 'ussr' | 'usa' | 'france' | 'egypt' | 'greece' | 'rome' | 'persia' | 'abbasid' | 'ottoman'
+export type Category = '战役' | '军事' | '政治' | '经济' | '外交' | '文化' | '科技' | '社会'
+export type CountryId = 'china' | 'britain' | 'germany' | 'japan' | 'korea' | 'ussr' | 'russia' | 'usa' | 'france' | 'italy' | 'austriahungary' | 'egypt' | 'greece' | 'rome' | 'persia' | 'abbasid' | 'ottoman'
 export interface Milestone { date: string; text: string }
 export interface BiographySection { title: string; period: string; text: string }
 export interface Entity {
@@ -74,22 +100,47 @@ export interface Era {
   world: CountryId[]
 }
 export const sources: Record<string, { name: string; url: string }> = {
-  ...januarySources,
-  ...februarySources,
-  ...marchSources,
-  ...aprilSources,
-  ...maySources,
-  ...juneSources,
-  ...julySources,
-  ...augustSources,
-  ...septemberSources,
-  ...octoberSources,
-  ...novemberSources,
-  ...decemberSources,
-  ...december1936Sources,
-  ...november1936Sources,
-  ...october1936Sources,
-  ...september1936Sources,
+  ...sources1936,
+  ...sources1937,
+  ...sources1938,
+  ...sources1939,
+  ...sources1940,
+  ...sources1941,
+  ...sources1942,
+  ...sources1943,
+  ...sources1944,
+  ...sources1945,
+  ...sources1949,
+  ...sources1910,
+  ...sources1911,
+  ...sources1912,
+  ...sources1913,
+  ...sources1914,
+  ...sources1915,
+  ...sources1916,
+  ...sources1917,
+  ...sources1918,
+  ...sources1919,
+  ...sources1920,
+  ...sources1921,
+  ...sources1922,
+  ...sources1923,
+  ...sources1924,
+  ...sources1925,
+  ...sources1926,
+  ...sources1927,
+  ...sources1928,
+  ...sources1929,
+  ...sources1930,
+  ...sources1931,
+  ...sources1932,
+  ...sources1933,
+  ...sources1934,
+  ...sources1935,
+  ...sources1946,
+  ...sources1947,
+  ...sources1948,
+  ...sources1950,
   ...biographySources,
   ...personBiographySources,
   ...januaryPeopleSources,
@@ -174,18 +225,142 @@ const secondaryEntities = [
   entity('poland', '波兰', '国家', '国家形成于中世纪—至今', '欧洲 · 二战欧洲战事起点', '波兰曾经历王国、被瓜分及恢复独立。1918年恢复独立，1939年遭德国与苏联进攻，二战后重建国家。', [m('1918.11', '恢复独立。'), m('1939.09.01', '德国入侵。'), m('1939.09.17', '苏军进入波兰东部。'), m('1945年', '战争结束，疆界发生重大变化。')]),
   entity('austria', '奥地利', '国家', '共和国成立于1918年—至今', '欧洲 · 阿尔卑斯地区', '奥匈帝国解体后建立共和国，1938年被纳粹德国吞并，1945年恢复独立，1955年结束盟国占领。', [m('1918.11.12', '共和国成立。'), m('1938.03', '遭德国吞并。'), m('1945.04.27', '宣布恢复共和国。'), m('1955.05.15', '签署国家条约。')]),
   entity('czechoslovakia', '捷克斯洛伐克', '国家', '1918.10.28—1992.12.31（其间遭占领与分裂）', '中欧 · 慕尼黑危机', '1918年成立，1938年慕尼黑协定后失去苏台德地区，1939年被占领与分裂。战后恢复，1993年分为捷克和斯洛伐克。', [m('1918.10.28', '成立。'), m('1938.09.30', '慕尼黑协定损害领土主权。'), m('1939.03', '被占领和分裂。'), m('1945年', '战后恢复。'), m('1993.01.01', '捷克与斯洛伐克成为独立国家。')]),
+  entity('russia', '俄罗斯', '国家', '1721—1917 帝国；1917—1922 苏俄', '欧亚 · 从帝国到苏维埃', '1910 年时仍为俄罗斯帝国，1917 年二月革命推翻帝制，临时政府继续对德作战；十月革命后建立苏维埃政权，1922 年苏联成立，此后事件改用 ussr 实体。', [m('1721年', '俄罗斯帝国宣告建立。'), m('1917.03', '二月革命推翻帝制。'), m('1917.11', '十月革命建立苏维埃政权。'), m('1922.12.30', '苏联成立，本 id 的叙事由 ussr 接续。')]),
+  entity('austriahungary', '奥匈帝国', '国家', '1867—1918年', '中欧 · 二元君主国', '奥地利与匈牙利组成的二元帝国，1908 年兼并波斯尼亚—黑塞哥维那，1914 年斐迪南遇刺成为第一次世界大战导火索，1918 年战败解体。', [m('1867年', '二元体制建立。'), m('1908.10', '兼并波斯尼亚—黑塞哥维那。'), m('1914.06.28', '萨拉热窝事件，斐迪南遇刺。'), m('1918.11', '帝国解体，衍生多个民族国家。')]),
+  entity('italy', '意大利', '国家', '1861年统一—至今', '南欧 · 地中海强国', '1861 年完成统一，1911 年发动意土战争夺取的黎波里，1915 年加入协约国参战；1922 年墨索里尼建立法西斯统治，1940 年卷入第二次世界大战，1946 年改制为共和国。', [m('1861.03.17', '意大利王国宣告成立。'), m('1911.09', '对奥斯曼帝国宣战，意土战争爆发。'), m('1922.10', '墨索里尼进军罗马。'), m('1946.06.02', '公投废除君主制，共和国成立。')]),
 ]
 secondaryEntities.forEach(item => { entities[item.id] = item })
+// 1910 年起逐年工程的人物/机构实体，按年文件注册，避免与既有实体冲突。
+for (const item of entities1910) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1911) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1912) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1913) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1914) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1915) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1916) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1917) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1918) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1919) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1920) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1921) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1922) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1923) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1924) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1925) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1926) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1927) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1928) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1929) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1930) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1931) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1932) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1933) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1934) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1935) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1946) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1947) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1948) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1950) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1936) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1938) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1939) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1940) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1941) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1942) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1943) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1944) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1945) {
+  if (!entities[item.id]) entities[item.id] = item
+}
+for (const item of entities1949) {
+  if (!entities[item.id]) entities[item.id] = item
+}
 export const entityAliases: Record<string, string> = {
   佛朗哥: 'franco', 毕加索: 'picasso', 鲍德温: 'baldwin', 布鲁姆: 'blum', 达拉第: 'daladier',
   艾德礼: 'attlee', 罗斯福: 'roosevelt', 丘吉尔: 'churchill', 张伯伦: 'chamberlain', 斯大林: 'stalin',
   伪满洲国: 'manchukuo',
-  ...Object.fromEntries(januaryEntities.map(item => [item.name, item.id])),
+  ...Object.fromEntries(entities1937.map(item => [item.name, item.id])),
   国民政府: 'nanjing-government', 中共中央: 'cpc-central', 十七路军: 'army17',
   红五军: 'red5', 西路军: 'west-red', 抗大: 'kangda', 罗迈: 'liweihan', 洛甫: 'zhangwentian',
   ...januaryPeopleAliases,
 }
-for (const item of januaryEntities) {
+for (const item of entities1937) {
   const existing = entities[item.id]
   if (existing?.type === '人物' && item.type === '人物') {
     const milestones = [...existing.milestones, ...item.milestones]
@@ -265,12 +440,15 @@ export const eras: Era[] = [
   { id: 'ming', name: '明', range: '1368—1644', year: 1368, theme: 'gold', title: '重整山河，帆向远洋。', subtitle: '新的王朝制度与海上航路，续写中国和世界的交往。', world: ['china', 'ottoman', 'rome'] },
   { id: 'qing', name: '清', range: '1644—1912', year: 1644, theme: 'earth', title: '帝国余晖，风云渐起。', subtitle: '辽阔帝国走入近代，面对不断变化的世界秩序。', world: ['china', 'ottoman', 'britain', 'france'] },
   { id: 'roc', name: '民国', range: '1912—1949（大陆时期）', year: 1912, theme: 'jade', title: '旧制落幕，新途未明。', subtitle: '共和理想与现实动荡，在世纪之交寻找新的道路。', world: ['china', 'japan', 'britain', 'usa', 'germany'] },
+  { id: 'modern', name: '近世风云', range: '1910—1935', year: 1910, theme: 'jade', title: '变局环生，救亡图存。', subtitle: '从清末新政到两次大战之间，中国与世界在革命、战争与萧条中重塑秩序。', world: ['china', 'japan', 'russia', 'britain', 'germany', 'france', 'usa', 'italy', 'austriahungary', 'ottoman', 'korea'] },
   { id: 'prelude1936', name: '西安事变', range: '1936年', year: 1936, theme: 'war', title: '停止内战，共同抗日。', subtitle: '1936年西安事变的起始节点，与1937年善后记录衔接。', world: ['china', 'japan', 'korea', 'usa', 'ussr', 'germany', 'britain', 'france'] },
   { id: 'war', name: '全面抗战', range: '1937—1945', year: 1937, theme: 'war', title: '山河破碎，烽火未息。', subtitle: '从卢沟桥的枪声到胜利的曙光，中国与世界的命运在此交汇。', world: ['china', 'japan', 'usa', 'ussr', 'germany', 'britain', 'france'] },
   { id: 'prc', name: '新中国成立', range: '1949年10月1日', year: 1949, theme: 'dawn', title: '长夜已尽，山河新生。', subtitle: '历史翻开新的篇章，中华人民共和国宣告成立。', world: ['china', 'ussr', 'usa', 'britain', 'france'] },
+  { id: 'postwar', name: '战后与冷战', range: '1946—1948', year: 1946, theme: 'jade', title: '铁幕落下，山河易辙。', subtitle: '二战硝烟散去，冷战阵营成形；中国在和谈与内战之间走向1949年的历史转折。', world: ['china', 'japan', 'korea', 'usa', 'ussr', 'britain', 'germany', 'france', 'italy'] },
+  { id: 'earlyprc', name: '建国初期', range: '1950年', year: 1950, theme: 'dawn', title: '百废待兴，保家卫国。', subtitle: '新政权巩固、经济重建与抗美援朝开局，中国与世界一同进入冷战深处。', world: ['china', 'japan', 'korea', 'usa', 'ussr', 'britain', 'germany', 'france', 'italy'] },
 ]
 eras.forEach(era => {
-  if (entities[era.id] || era.id === 'war' || era.id === 'prelude1936') return
+  if (entities[era.id] || era.id === 'war' || era.id === 'prelude1936' || era.id === 'modern' || era.id === 'postwar' || era.id === 'earlyprc') return
   entities[era.id] = entity(era.id, `${era.name}${['夏', '商', '周', '秦', '汉', '隋', '唐', '宋', '元', '明', '清'].includes(era.name) ? '朝' : ''}`, '朝代', era.range, '中国历史 · 王朝节点', era.subtitle, [
     m(era.range.split('—')[0] + '年', `${era.name}时期开始；以本长卷采用的常见纪年为准。`),
     m(era.range.split('—')[1]?.replace('（大陆时期）', '') + '年', `${era.name}时期结束。部分时期包含多个并立政权。`),
@@ -286,138 +464,46 @@ const ev = (year: number, country: CountryId, month: number, date: string, title
   topicIds: extra.topicIds ?? [],
 })
 export const events: HistoryEvent[] = [
-  ...september1936Events,
-  ...october1936Events,
-  ...november1936Events,
-  ...december1936Events,
-  ev(1936, 'china', 12, '1936年12月12日', '西安事变发生', '张学良、杨虎城发动兵谏，提出停止内战、一致抗日等主张。',
-    '1936年12月12日，[[zhangxueliang|张学良]]、[[yanghucheng|杨虎城]]扣留了来西安督促“剿共”的[[chiang|蒋介石]]，并通电全国，提出停止内战、一致抗日等八项主张。事变此后进入政治交涉和谈判阶段。\n\n本条记录事变发生的起始日。1937年关于西安善后的文电、调停与驻防交涉在各自发生的年份另行收录，不把善后日期改写为事变发生日。',
-    '政治', ['zhangxueliang', 'yanghucheng', 'chiang'], 'xianOrigin', {
-      id: 'xian-incident-1936-12-12', day: 12, precision: 'day', location: '西安、临潼',
-      topicIds: ['xian-incident', 'united-front'], featured: true,
-      evidenceNote: '所引纪录片解说全文明确记载1936年12月12日事变发生及通电主张；为机构网站转载的历史解说，不宣称已逐项校读同期原始文电。',
-    }),
-  ...januaryEvents,
-  ...februaryEvents,
-  ...marchEvents,
-  ...aprilEvents,
-  ...mayEvents,
-  ...juneEvents,
-  ...julyEvents,
-  ...augustEvents,
-  ...septemberEvents,
-  ...octoberEvents,
-  ...novemberEvents,
-  ...decemberEvents,
-  ev(1937, 'china', 7, '1937年7月7日', '卢沟桥事变', '一声枪响，全面抗战由此开始。', '[[japan|日本]]侵略军在北平西南卢沟桥附近借军事演习挑衅，以士兵失踪为借口要求进入宛平城搜查，随后发动进攻。中国守军奋起抵抗。卢沟桥事变又称七七事变，标志着全国性抗战的开始。此前，中国人民自1931年九一八事变起已开展局部抗战。', '战役', ['roc'], 'china', { image: 'bridge', featured: true }),
-  ev(1937, 'china', 7, '1937年7月17日', '庐山谈话：表明抗战立场', '“地无分南北，年无分老幼。”', '[[chiang|蒋介石]]在庐山发表谈话，强调一旦战端开启，无论地域、年龄，均有守土抗战之责。谈话是在卢沟桥事变后中国社会要求全面抵抗侵略的背景下发表的，成为国民政府抗战立场的重要公开表达。', '政治', ['chiang', 'roc'], 'chronicle'),
-  ev(1937, 'china', 8, '1937年8月13日—11月12日', '淞沪会战', '上海浴血三个月，打破速胜幻想。', '[[roc|国民政府]]在上海及周边地区组织大规模防御作战。中国军队与[[japan|日军]]展开持续约三个月的激战，最终中国军队撤退、上海沦陷。会战付出巨大牺牲，延缓了日军进攻，也为内地迁厂、迁校与持久抵抗争取时间。', '战役', ['roc', 'chiang'], 'chronicle', { image: 'shanghai' }),
-  ev(1937, 'china', 8, '1937年8月25日', '红军主力改编为八路军', '开赴华北，建立敌后抗日战场。', '在国共合作抗日背景下，红军主力改编为国民革命军第八路军。[[zhu|朱德]]任总指挥，[[peng|彭德怀]]任副总指挥。部队随后进入华北，开展游击战争；9月改称第十八集团军，八路军的称谓继续广泛使用。', '政治', ['zhu', 'peng'], 'chronicle'),
-  ev(1937, 'china', 9, '1937年9月22日—23日', '第二次国共合作形成', '共同抗日成为民族的时代命题。', '9月22日，国民党中央通讯社公布《中国共产党为公布国共合作宣言》；23日，[[chiang|蒋介石]]发表谈话，承认中国共产党的合法地位。以国共合作为基础的抗日民族统一战线正式形成。[[zhouenlai|周恩来]]等人在此前的谈判和统战工作中发挥了作用。', '政治', ['chiang', 'zhouenlai'], 'china'),
-  ev(1937, 'china', 9, '1937年9月25日', '平型关大捷', '八路军第一一五师伏击日军。', '[[lin|林彪]]等指挥八路军第一一五师，在山西平型关附近伏击[[japan|日军]]运输部队。战斗取得胜利，打击了日军的气焰，鼓舞了抗战军民的信心。平型关战斗是太原会战中的重要战斗。', '战役', ['lin'], 'chronicle'),
-  ev(1937, 'china', 11, '1937年11月20日', '国民政府宣布迁都重庆', '山城成为战时首都，抗战走向持久。', '随着上海失守、南京受到威胁，[[roc|国民政府]]宣布迁都重庆。此后，政府机构逐步内迁，重庆成为抗战时期政治与外交的重要中心。大量工厂、学校与文化机构的内迁，为长期抵抗保存力量。', '政治', ['roc'], 'chronicle'),
-  ev(1937, 'china', 12, '1937年12月13日起', '南京大屠杀', '铭记遇难者，守护不能遗忘的历史。', '[[japan|日军]]占领南京后，对平民和放下武器的军人实施大规模屠杀、强奸与抢掠。暴行持续数周，南京大屠杀遇难者达30万人以上。这是日本侵华战争中的重大暴行。记忆与纪念的核心，是对遇难者的尊重与对和平的守护。', '战役', ['japan'], 'china'),
-  ev(1938, 'china', 4, '1938年4月7日', '台儿庄大捷', '徐州会战中的重大胜利。', '在[[li|李宗仁]]指挥的第五战区作战中，中国军队在台儿庄击退[[japan|日军]]，取得抗战初期重要胜利。战役是徐州会战的一部分，提振了全国军民坚持抗战的信心。', '战役', ['li'], 'china', { featured: true }),
-  ev(1938, 'china', 5, '1938年5月26日—6月3日', '《论持久战》讲演', '在艰难时刻，判断战争的长期走向。', '[[mao|毛泽东]]在延安抗日战争研究会上作《论持久战》讲演，分析中国与[[japan|日本]]的条件，反对亡国论和速胜论，阐述抗战将经历战略防御、战略相持和战略反攻三个阶段。', '文化', ['mao'], 'china'),
-  ev(1938, 'china', 6, '1938年6月9日', '花园口决堤', '阻滞日军，也造成深重的平民灾难。', '为阻滞[[japan|日军]]西进，国民党军队在郑州花园口炸开黄河堤防。洪水造成河南、安徽、江苏等地严重灾害，大量平民伤亡和流离失所。决堤的军事目的与其巨大的人道代价都构成这段历史的一部分。', '战役', ['roc'], 'chronicle'),
-  ev(1938, 'china', 6, '1938年6月12日—10月27日', '武汉会战', '抗战进入战略相持的新阶段。', '中国军队在武汉及周边地区与[[japan|日军]]展开持续数月的作战。武汉最终失守，但日军未能迫使中国停止抵抗。通常以武汉会战结束为节点，判断中国抗战进入战略相持阶段。', '战役', ['chiang', 'roc'], 'chronicle'),
-  ev(1939, 'china', 3, '1939年3月（创作）· 4月13日（首演）', '《黄河大合唱》诞生', '以歌声凝聚抗战的民族力量。', '[[xian|冼星海]]根据光未然的歌词在延安创作《黄河大合唱》，4月13日首演。作品借黄河意象表现民族苦难与不屈抵抗，成为抗战时期传播广泛的音乐作品。', '文化', ['xian'], 'china', { featured: true }),
-  ev(1939, 'china', 9, '1939年9月—10月', '第一次长沙会战', '中国军队抵御日军对长沙的进攻。', '[[japan|日军]]向长沙方向发动进攻，中国军队在湘北组织防御与反击，日军随后撤回原阵地。这是长沙地区多次会战中的第一次，具体起止日的划分在不同战史中存在差异，故按月份标注。', '战役', ['roc'], 'chronicle'),
-  ev(1939, 'china', 11, '1939年11月7日', '黄土岭战斗', '晋察冀敌后战场的重要战斗。', '八路军在河北涞源黄土岭一带伏击[[japan|日军]]，日军旅团长阿部规秀在战斗中死亡。战斗属于晋察冀边区冬季反“扫荡”作战的一部分。', '战役', ['zhu'], 'chronicle'),
-  ev(1939, 'china', 12, '1939年12月18日—31日', '昆仑关战役', '争夺桂南要隘，保卫西南通道。', '中国军队在广西昆仑关与[[japan|日军]]作战，夺回关隘。[[dai|戴安澜]]率第二〇〇师参加战役。桂南战局与中国对外补给通道的安全密切相关。', '战役', ['dai'], 'chronicle'),
-  ev(1940, 'china', 3, '1940年3月30日', '南京汪伪政权成立', '日本扶植的傀儡政权登场。', '[[wang|汪精卫]]在南京建立受[[japan|日本]]扶植的傀儡政权，以“国民政府”为名与重庆的[[roc|国民政府]]对立。它成为日本对华占领统治的重要工具。', '政治', ['wang', 'roc'], 'chronicle'),
-  ev(1940, 'china', 5, '1940年5月16日', '张自忠将军殉国', '枣宜会战中，一位抗日将领的最后一战。', '第三十三集团军总司令[[zhang|张自忠]]在湖北宜城南瓜店一带与[[japan|日军]]作战时阵亡。他是抗战中殉国的高级将领，其事迹在战时与战后得到广泛纪念。', '战役', ['zhang'], 'chronicle'),
-  ev(1940, 'china', 8, '1940年8月20日开始', '百团大战', '华北敌后战场的大规模交通破袭。', '[[peng|彭德怀]]等组织八路军在华北发起大规模进攻，重点破坏正太铁路等交通线，打击[[japan|日军]]据点。战役此后转入反“扫荡”阶段，显示出敌后战场在持久抗战中的重要作用。', '战役', ['peng', 'zhu'], 'china', { featured: true }),
-  ev(1940, 'china', 10, '1940年10月4日—6日（主要战斗）', '黄桥战役', '新四军在苏北的重要战役。', '新四军在江苏黄桥地区与国民党韩德勤部交战并取得胜利。战役改变了苏北地区的军事局面，也反映出抗战期间国共合作中持续存在的摩擦与冲突。', '战役', ['yet'], 'chronicle'),
-  ev(1941, 'china', 1, '1941年1月4日—11日', '皖南事变', '抗日统一战线遭遇严重危机。', '[[yet|叶挺]]率领的新四军军部及皖南部队北移时，在安徽泾县茂林地区遭国民党军队围攻，造成严重伤亡，叶挺被扣押。各资料对撤离、围攻及结束日期的范围略有差异；这里采用抗战纪念馆大事记的日期范围。', '政治', ['yet', 'zhouenlai'], 'china'),
-  ev(1941, 'china', 1, '1941年1月20日', '新四军军部重建', '继续坚持华中敌后抗战。', '皖南事变后，中共中央军委命令重建新四军军部，由陈毅任代理军长、刘少奇任政治委员。新四军在华中继续开展抗日战争。', '政治', ['mao'], 'chronicle'),
-  ev(1941, 'china', 12, '1941年12月9日', '中国正式对日、德、意宣战', '中国战场更紧密地融入世界反法西斯战争。', '珍珠港事件后，[[roc|国民政府]]正式向[[japan|日本]]、[[germany|德国]]和意大利宣战。中国的抵抗早已持续多年；正式宣战改变了法律和外交关系，使中国与[[usa|美国]]、[[britain|英国]]等国的同盟合作进一步加强。', '外交', ['roc', 'japan', 'germany', 'usa', 'britain'], 'state', { featured: true }),
-  ev(1941, 'china', 12, '1941年12月—1942年1月', '第三次长沙会战', '在太平洋战争初期取得胜利。', '[[japan|日军]]再次进攻长沙，中国军队组织抵抗与反击，迫使日军撤退。会战跨越1941年与1942年，胜利鼓舞了抗战军民，也获得国际关注。', '战役', ['roc'], 'chronicle'),
-  ev(1942, 'china', 1, '1942年1月1日', '签署《联合国家宣言》', '二十六国确立共同抗击轴心国的立场。', '[[china|中国]]与[[usa|美国]]、[[britain|英国]]、[[ussr|苏联]]等26国在华盛顿签署《联合国家宣言》，承诺集中军事、经济资源打击轴心国，不单独议和。这一宣言成为战后联合国名称和合作理念的重要来源。', '外交', ['usa', 'britain', 'ussr', 'roc'], 'china', { featured: true }),
-  ev(1942, 'china', 2, '1942年2月25日', '中国远征军入缅', '走出国境，协同盟军抗击日军。', '中国远征军开赴缅甸，与[[britain|英国]]等盟军协同对[[japan|日军]]作战，力图保卫滇缅公路补给线。战局随后恶化，部队经历艰苦撤退。[[dai|戴安澜]]、[[sun|孙立人]]等参加了这一战场的作战。', '战役', ['dai', 'sun', 'britain'], 'china'),
-  ev(1942, 'china', 4, '1942年4月17日—19日', '仁安羌救援作战', '中国军队在缅甸支援被围英军。', '[[sun|孙立人]]所部新三十八师参与仁安羌救援，支援受[[japan|日军]]威胁的[[britain|英军]]。战斗是第一次缅甸战役中中国军队的重要行动，体现了跨国协同作战。', '战役', ['sun', 'britain'], 'chronicle'),
-  ev(1942, 'china', 5, '1942年5月1日起', '冀中“五一大扫荡”', '敌后根据地进入最艰难的时期。', '[[japan|日伪军]]对冀中抗日根据地发动大规模“扫荡”，对军民造成重大伤害。根据地被分割，部队与群众在极端困难中坚持游击战和生存生产。', '战役', ['zhu'], 'chronicle'),
-  ev(1943, 'china', 1, '1943年1月11日', '中美、中英签订新约', '废除一系列在华治外法权及特权。', '[[roc|中国政府]]分别与[[usa|美国]]、[[britain|英国]]签署新约，废除两国在华治外法权和相关特权。新约是中国近代争取国家主权与平等外交关系的重要节点。', '外交', ['roc', 'usa', 'britain'], 'china'),
-  ev(1943, 'china', 10, '1943年10月24日', '中国驻印军开始缅北反攻', '重建陆上国际补给线。', '中国驻印军向缅北[[japan|日军]]展开反攻，[[sun|孙立人]]等参与指挥。此后与滇西反攻的中国远征军相配合，逐步打开中印公路。', '战役', ['sun'], 'chronicle'),
-  ev(1943, 'china', 11, '1943年11月22日—26日', '开罗会议', '中国参与讨论战后东亚秩序。', '[[chiang|蒋介石]]、[[roosevelt|罗斯福]]、[[churchill|丘吉尔]]在埃及开罗会晤，讨论对[[japan|日本]]作战及战后安排。12月1日公开发表的《开罗宣言》提出，日本窃取的中国领土，包括东北、台湾、澎湖，应归还中国。会议日期与宣言公开日期应当区分。', '外交', ['chiang', 'roosevelt', 'churchill', 'japan'], 'china', { featured: true }),
-  ev(1943, 'china', 11, '1943年11月2日—12月20日', '常德会战', '湘北重镇的坚守与争夺。', '中国军队在湖南常德地区抵抗[[japan|日军]]进攻，城市攻防十分惨烈。中国军队在后续反击中收复常德。战役反映了战略相持阶段正面战场持续进行的高强度作战。', '战役', ['roc'], 'chronicle'),
-  ev(1944, 'china', 4, '1944年4月—12月', '豫湘桂战役', '日军“一号作战”带来严重失利。', '[[japan|日军]]为打通大陆交通线、摧毁盟军机场而发动大规模进攻。中国军队在河南、湖南、广西等地遭受严重失利，大片地区沦陷。这是抗战后期仍然异常艰难的重要例证。', '战役', ['roc', 'japan'], 'chronicle', { featured: true }),
-  ev(1944, 'china', 5, '1944年5月11日', '中国远征军发起滇西反攻', '强渡怒江，收复滇西失地。', '中国远征军渡过怒江，向松山、腾冲、龙陵等地的[[japan|日军]]发起进攻。滇西反攻与缅北作战配合，为重新打通中国与印度间的陆路补给通道创造条件。', '战役', ['sun'], 'china'),
-  ev(1944, 'china', 6, '1944年6月22日—8月8日', '衡阳保卫战', '孤城坚守，见证战场的惨烈。', '中国守军在衡阳抵抗[[japan|日军]]进攻，坚守四十余天，最终城陷。战斗是豫湘桂战役的一部分，造成严重伤亡；其记忆体现了基层将士的抵抗与牺牲。', '战役', ['roc'], 'chronicle'),
-  ev(1944, 'china', 9, '1944年9月14日', '腾冲收复', '滇西反攻取得关键进展。', '中国远征军在持续攻坚后收复腾冲，城内[[japan|日军]]防御被击破。腾冲战斗与松山、龙陵等地的攻坚共同构成滇西反攻的重要部分。', '战役', ['roc'], 'chronicle'),
-  ev(1945, 'china', 1, '1945年1月27日', '中印公路打通', '缅北与滇西部队在芒友会师。', '中国驻印军与远征军在缅甸芒友会师，中印公路陆上通道打通。由印度经缅甸进入中国的补给线重新获得陆路连接，缓解了长期受封锁的物资运输压力。', '战役', ['sun'], 'chronicle'),
-  ev(1945, 'china', 4, '1945年4月23日—6月11日', '中国共产党第七次全国代表大会', '为全面反攻与战后道路作准备。', '中共七大在延安召开，[[mao|毛泽东]]作《论联合政府》政治报告，大会确立毛泽东思想为党的指导思想，并讨论抗战胜利前后的政治与军事任务。', '政治', ['mao', 'zhu', 'zhouenlai'], 'chronicle'),
-  ev(1945, 'china', 7, '1945年7月26日', '《波茨坦公告》发表', '中、美、英敦促日本无条件投降。', '[[china|中国]]、[[usa|美国]]和[[britain|英国]]发表《波茨坦公告》，提出对[[japan|日本]]投降的要求与战后处理原则。[[ussr|苏联]]在对日宣战后加入。公告与《开罗宣言》共同构成相关战后安排的重要文本。', '外交', ['usa', 'britain', 'japan', 'ussr', 'truman'], 'china'),
-  ev(1945, 'china', 8, '1945年8月15日', '日本宣布投降', '漫长抗战，终于迎来胜利的曙光。', '[[hirohito|日本天皇裕仁]]通过广播宣布接受《波茨坦公告》。这一日通常被记为日本宣布投降日。正式签署投降书是在9月2日；中国抗日战争胜利纪念日为9月3日。三个日期分别对应不同的历史与纪念意义。', '外交', ['hirohito', 'japan'], 'china', { featured: true, image: 'victory' }),
-  ev(1945, 'china', 9, '1945年9月2日', '日本正式签署投降书', '中国抗战暨世界反法西斯战争胜利结束。', '[[japan|日本]]代表在东京湾的[[usa|美国]]“密苏里”号战列舰上签署投降书，中国代表徐永昌与其他盟国代表出席并签署。中国将次日9月3日定为抗日战争胜利纪念日。', '外交', ['japan', 'usa'], 'china'),
-  ev(1945, 'china', 9, '1945年9月9日', '中国战区受降仪式', '南京，侵华日军向中国缴械投降。', '中国战区日军投降签字仪式在南京举行，中方代表何应钦接受日本中国派遣军总司令冈村宁次投降。这是中国战区的受降程序，应与9月2日盟国联合受降仪式区分。', '外交', ['roc', 'japan'], 'china'),
-  // 同期世界：每个抗战年份都有可进入的国家列。
-  ev(1937, 'britain', 5, '1937年5月12日', '乔治六世加冕', '伦敦举行新国王的加冕典礼。', '[[george|乔治六世]]与伊丽莎白王后在威斯敏斯特教堂加冕。典礼发生在爱德华八世退位后，欧洲政治形势正日益紧张。', '政治', ['george'], 'iwm'),
-  ev(1937, 'britain', 5, '1937年5月28日', '张伯伦出任首相', '绥靖政策主导下的英国外交。', '[[chamberlain|内维尔·张伯伦]]接替鲍德温出任首相。其政府试图通过外交妥协避免欧洲战争，此后签署《慕尼黑协定》，但未能阻止[[germany|德国]]继续扩张。', '政治', ['chamberlain', 'germany'], 'iwm'),
-  ev(1937, 'germany', 4, '1937年4月26日', '格尔尼卡遭轰炸', '西班牙内战中的空袭震惊世界。', '支援佛朗哥的[[germany|德国]]秃鹰军团与意大利空军轰炸西班牙格尔尼卡，造成平民伤亡。毕加索随后创作《格尔尼卡》，使其成为反战艺术的重要象征。', '战役', ['hitler'], 'iwm'),
-  ev(1937, 'germany', 11, '1937年11月5日', '霍斯巴赫会议', '纳粹领导层讨论扩张计划。', '[[hitler|希特勒]]与德国军政高层会谈，阐述扩张目标。会谈记录在战后成为研究纳粹战争计划的重要资料。', '政治', ['hitler'], 'iwm'),
-  ev(1937, 'japan', 7, '1937年7月7日', '发动全面侵华战争', '卢沟桥的冲突扩展为全面战争。', '日本在卢沟桥制造事变，随后不断增兵，向华北、上海等地扩大侵略。[[china|中国]]的全面抗战由此开始。', '战役', ['china', 'hirohito'], 'china'),
-  ev(1937, 'japan', 12, '1937年12月12日', '“帕奈号”事件', '日军击沉美国炮舰，引发外交危机。', '[[japan|日军]]飞机在长江击沉[[usa|美国]]炮舰“帕奈号”，造成伤亡。日本此后道歉并赔偿，该事件使美国公众更加关注日本在华侵略。', '外交', ['usa'], 'state'),
-  ev(1937, 'ussr', 8, '1937年8月21日', '中苏签订互不侵犯条约', '苏联随后向中国提供援助。', '[[china|中国]]与苏联签订互不侵犯条约。苏联在随后数年向中国提供贷款、飞机及军事援助，苏联志愿飞行员参与在华对日作战。', '外交', ['china', 'stalin'], 'state'),
-  ev(1937, 'usa', 5, '1937年5月1日', '新《中立法》签署', '美国仍试图避免卷入海外战争。', '[[roosevelt|罗斯福]]签署1937年《中立法》。美国对海外战争的政策随后在中日战争和欧洲局势变化中逐步调整。', '政治', ['roosevelt'], 'state'),
-  ev(1937, 'usa', 10, '1937年10月5日', '罗斯福“隔离”演说', '对国际侵略行为发出警告。', '[[roosevelt|罗斯福]]在芝加哥发表演说，提出对侵略行为进行国际“隔离”的主张，体现其对欧亚战争扩大的担忧。', '外交', ['roosevelt'], 'state'),
-  ev(1937, 'france', 6, '1937年6月22日', '布鲁姆政府辞职', '人民阵线政府面临政治与经济压力。', '法国人民阵线政府首脑莱昂·布鲁姆辞职。国内政治分歧与欧洲外交危机共同影响法国的战前政策。', '政治', [], 'iwm'),
-  ev(1938, 'britain', 9, '1938年9月29日—30日', '慕尼黑协定', '以领土让步寻求和平，危机仍在扩大。', '[[chamberlain|张伯伦]]与[[hitler|希特勒]]等在慕尼黑会晤。英、法、德、意四国签署协定，同意德国吞并捷克斯洛伐克苏台德地区；捷克斯洛伐克未参与决定。', '外交', ['chamberlain', 'hitler', 'germany'], 'iwm'),
-  ev(1938, 'germany', 3, '1938年3月12日—13日', '吞并奥地利', '纳粹德国进一步扩大版图。', '[[germany|德国]]军队进入奥地利，随后宣布合并。[[hitler|希特勒]]的扩张政策继续升级，欧洲战争风险不断增加。', '政治', ['hitler'], 'iwm'),
-  ev(1938, 'germany', 11, '1938年11月9日—10日', '“水晶之夜”暴行', '对犹太人的迫害急剧升级。', '纳粹在德国及其控制地区实施反犹暴行，焚毁犹太会堂、破坏商店并逮捕大量犹太人。这是纳粹系统性迫害与大屠杀进程中的重要节点。', '政治', ['hitler'], 'wwii'),
-  ev(1938, 'japan', 4, '1938年4月1日（公布）', '国家总动员法', '战争动员深入经济和社会。', '日本公布《国家总动员法》，扩大政府对劳动力、物资和经济的控制。该法于5月5日施行，为持续侵略战争提供动员体制。', '政治', ['hirohito'], 'wwii'),
-  ev(1938, 'ussr', 7, '1938年7月29日—8月11日', '张鼓峰冲突', '苏日边境军事冲突。', '[[ussr|苏联]]与[[japan|日本]]及其控制的伪满洲国军队在张鼓峰地区交战。冲突反映了东北亚持续紧张的军事格局。', '战役', ['japan'], 'wwii'),
-  ev(1938, 'usa', 7, '1938年7月6日—15日', '埃维昂会议', '难民问题进入国际外交议程。', '在[[roosevelt|罗斯福]]倡议下，多国代表在法国埃维昂讨论欧洲难民问题。会议未能促使多数国家显著放宽对犹太难民的接纳，反映了国际救援的局限。', '外交', ['roosevelt', 'france'], 'evian'),
-  ev(1938, 'france', 9, '1938年9月30日', '法国签署慕尼黑协定', '达拉第政府参与对德妥协。', '法国总理达拉第与[[britain|英国]]、[[germany|德国]]、意大利领导人签订《慕尼黑协定》，欧洲集体安全体系进一步受损。', '外交', ['britain', 'germany'], 'iwm'),
-  ev(1939, 'britain', 9, '1939年9月3日', '英国对德宣战', '绥靖政策终结，欧洲进入战争。', '[[germany|德国]]入侵波兰后，[[chamberlain|张伯伦]]政府向德国提出撤军要求。期限届满后，英国宣布对德宣战。法国同日宣战。', '外交', ['germany', 'chamberlain', 'france'], 'iwm'),
-  ev(1939, 'germany', 9, '1939年9月1日', '德国入侵波兰', '第二次世界大战欧洲战事爆发。', '[[hitler|希特勒]]统治下的德国进攻波兰，欧洲战事全面爆发。两天后[[britain|英国]]与[[france|法国]]对德宣战。', '战役', ['hitler', 'britain', 'france'], 'iwm'),
-  ev(1939, 'japan', 5, '1939年5月—9月', '诺门罕战役', '苏日边境战争影响日本战略选择。', '日本及伪满洲国军队与[[ussr|苏联]]、蒙古军队在诺门罕地区交战，日方遭到严重失败。9月双方达成停火。', '战役', ['ussr'], 'wwii'),
-  ev(1939, 'ussr', 8, '1939年8月23日', '苏德互不侵犯条约', '秘密议定书划分东欧势力范围。', '[[ussr|苏联]]与[[germany|纳粹德国]]签署互不侵犯条约，并通过秘密议定书划分东欧势力范围。9月17日，苏军进入波兰东部。', '外交', ['stalin', 'germany', 'hitler'], 'wwii'),
-  ev(1939, 'usa', 11, '1939年11月4日', '修订《中立法》', '“现金购买，自行运输”向盟国开放。', '美国废除此前的武器禁运限制，允许交战国以“现金购买、自行运输”方式购入军火，政策逐渐向支援[[britain|英国]]、[[france|法国]]倾斜。', '政治', ['roosevelt', 'britain', 'france'], 'state'),
-  ev(1939, 'france', 9, '1939年9月3日', '法国对德宣战', '欧洲西线进入战争状态。', '[[germany|德国]]进攻波兰后，法国与[[britain|英国]]对德宣战。但西线初期未出现大规模攻势，通常被称为“假战”阶段。', '外交', ['germany', 'britain'], 'iwm'),
-  ev(1940, 'britain', 5, '1940年5月10日', '丘吉尔出任首相', '英国进入新的战时领导阶段。', '[[churchill|丘吉尔]]接替[[chamberlain|张伯伦]]出任首相。同日[[germany|德国]]进攻西欧，英国面临严峻军事危机。', '政治', ['churchill', 'chamberlain', 'germany'], 'iwm'),
-  ev(1940, 'britain', 5, '1940年5月26日—6月4日', '敦刻尔克撤退', '从法国海岸撤出盟军。', '英国组织“发电机行动”，从敦刻尔克撤出大量英法等盟军。撤退保存了有生力量，但也反映了盟军在法国战场的严重失利。', '战役', ['churchill', 'france'], 'iwm'),
-  ev(1940, 'britain', 7, '1940年7月10日—10月31日', '不列颠之战', '英国上空的防卫战。', '英国皇家空军抵抗[[germany|德国]]空军攻势。德国未能获得入侵英国所需的制空权。此日期范围采用英国常用战役纪年。', '战役', ['churchill', 'germany'], 'iwm'),
-  ev(1940, 'germany', 5, '1940年5月10日', '进攻西欧', '德军突入荷兰、比利时与法国。', '[[germany|德国]]发动西线进攻，迅速突破盟军防线。6月22日[[france|法国]]与德国签署停战协定。', '战役', ['hitler', 'france'], 'iwm'),
-  ev(1940, 'japan', 9, '1940年9月27日', '三国同盟条约', '德、意、日轴心联盟形成。', '日本与[[germany|德国]]、意大利签署《三国同盟条约》，明确彼此的战略合作，战争的欧亚联系更加紧密。', '外交', ['germany', 'hirohito'], 'state'),
-  ev(1940, 'ussr', 3, '1940年3月12日', '苏芬冬季战争结束', '双方签订莫斯科和平条约。', '苏联与芬兰结束自1939年11月开始的冬季战争。芬兰割让部分领土，但保留独立。战争显示了苏军作战中的问题。', '外交', ['stalin'], 'wwii'),
-  ev(1940, 'usa', 9, '1940年9月2日', '驱逐舰换基地协定', '美国对英国的援助进一步扩大。', '[[usa|美国]]与[[britain|英国]]达成协定，以旧驱逐舰换取基地使用权，[[roosevelt|罗斯福]]政府逐步调整中立政策。', '外交', ['britain', 'roosevelt'], 'state'),
-  ev(1940, 'france', 6, '1940年6月18日', '戴高乐发出抵抗呼吁', '自由法国运动的象征性起点。', '[[degaulle|戴高乐]]在伦敦通过广播号召继续抵抗[[germany|德国]]，成为自由法国运动的重要起点。', '政治', ['degaulle', 'germany', 'britain'], 'iwm'),
-  ev(1941, 'britain', 8, '1941年8月14日', '大西洋宪章', '英美领导人提出战后秩序原则。', '[[churchill|丘吉尔]]与[[roosevelt|罗斯福]]会晤后发表共同宣言，提出民族自决、贸易合作与和平安全等原则。美国当时尚未正式参战。', '外交', ['churchill', 'roosevelt', 'usa'], 'state'),
-  ev(1941, 'germany', 6, '1941年6月22日', '“巴巴罗萨”行动', '德国入侵苏联，东线全面开战。', '[[germany|纳粹德国]]及其盟国向[[ussr|苏联]]发动进攻，撕毁互不侵犯条约。东线随后成为二战中规模最大、伤亡最严重的战场之一。', '战役', ['hitler', 'ussr', 'stalin'], 'wwii'),
-  ev(1941, 'japan', 12, '1941年12月7日', '偷袭珍珠港', '太平洋战争全面爆发。', '[[japan|日军]]袭击[[usa|美国]]珍珠港海军基地。事件在夏威夷为12月7日，东亚日期为12月8日。美国随后对日宣战，太平洋战争全面展开。', '战役', ['usa', 'hirohito', 'roosevelt'], 'wwii'),
-  ev(1941, 'ussr', 9, '1941年9月8日起', '列宁格勒围城', '城市在饥饿与炮火中坚持。', '[[germany|德国]]等军队封锁列宁格勒，造成长期围困、大量平民死亡与极端饥饿。围城直到1944年1月27日才被完全解除。', '战役', ['germany', 'stalin'], 'wwii'),
-  ev(1941, 'usa', 3, '1941年3月11日', '《租借法案》签署', '美国大规模援助反轴心国家。', '[[roosevelt|罗斯福]]签署《租借法案》，向[[britain|英国]]、[[china|中国]]、[[ussr|苏联]]等国提供军事物资援助。援助机制成为同盟国战争资源的重要组成部分。', '外交', ['roosevelt', 'china', 'britain', 'ussr'], 'state'),
-  ev(1941, 'usa', 12, '1941年12月8日', '美国对日宣战', '珍珠港事件后正式加入战争。', '[[roosevelt|罗斯福]]在国会发表演说，美国宣布对[[japan|日本]]作战。12月11日德意对美宣战，美国随之对德意宣战。', '外交', ['roosevelt', 'japan', 'germany'], 'state'),
-  ev(1941, 'france', 6, '1941年6月8日—7月14日', '叙利亚—黎巴嫩战役', '自由法国与英军对抗维希部队。', '自由法国与[[britain|英国]]等盟军在叙利亚、黎巴嫩对维希法国部队作战，反映了法国战败后不同政治军事力量的分裂。', '战役', ['degaulle', 'britain'], 'iwm'),
-  ev(1942, 'britain', 10, '1942年10月23日—11月11日', '第二次阿拉曼战役', '北非战局的重要转折。', '英联邦军队在埃及阿拉曼发动攻势，击败德意军队，推动轴心国从北非撤退。', '战役', ['churchill', 'germany'], 'iwm'),
-  ev(1942, 'germany', 1, '1942年1月20日', '万湖会议', '协调对欧洲犹太人的系统性灭绝。', '纳粹官员在柏林近郊万湖召开会议，协调所谓“最终解决方案”的实施。这一会议是研究纳粹大屠杀官僚机制的重要节点。', '政治', ['hitler'], 'wwii'),
-  ev(1942, 'japan', 6, '1942年6月4日—7日', '中途岛海战', '日本航母力量遭受重创。', '[[usa|美国]]海军在中途岛附近击败日本海军，日本损失四艘主要航空母舰。战役成为太平洋海战的重要转折。', '战役', ['usa'], 'wwii'),
-  ev(1942, 'ussr', 7, '1942年7月17日—1943年2月2日', '斯大林格勒战役', '东线战略形势的转折点。', '苏军与[[germany|德军]]在斯大林格勒及周边地区展开激战。苏军在反攻中包围德军，最终迫使被围部队投降。战役跨越两个年份。', '战役', ['stalin', 'germany'], 'wwii'),
-  ev(1942, 'usa', 8, '1942年8月7日起', '瓜达尔卡纳尔战役', '盟军在太平洋展开反攻。', '[[usa|美国]]军队登陆瓜达尔卡纳尔，与[[japan|日军]]开展持续数月的陆海空争夺，1943年2月日军撤离。', '战役', ['japan'], 'wwii'),
-  ev(1942, 'france', 11, '1942年11月11日', '德国占领法国未占区', '维希政权的控制进一步受限。', '盟军在北非登陆后，[[germany|德国]]军队进入此前法国的未占领区，法国本土占领格局发生变化。', '战役', ['germany'], 'iwm'),
-  ev(1943, 'britain', 11, '1943年11月22日—26日', '丘吉尔参加开罗会议', '与中美协商对日战争。', '[[churchill|丘吉尔]]与[[chiang|蒋介石]]、[[roosevelt|罗斯福]]讨论对日作战及东亚战后安排。12月1日《开罗宣言》公开发表。', '外交', ['churchill', 'chiang', 'roosevelt', 'china'], 'state'),
-  ev(1943, 'germany', 2, '1943年2月2日', '斯大林格勒德军投降', '第六集团军的失败改变东线态势。', '被[[ussr|苏军]]围困的德军残部停止抵抗。斯大林格勒战役结束，[[germany|德国]]在东线遭到重大失败。', '战役', ['ussr', 'hitler'], 'wwii'),
-  ev(1943, 'japan', 2, '1943年2月7日（撤离完成）', '撤出瓜达尔卡纳尔', '太平洋战略主动权逐步转移。', '日本从瓜达尔卡纳尔撤离残余部队。[[usa|美军]]随后确认岛上主要抵抗结束，盟军在太平洋的攻势继续展开。', '战役', ['usa'], 'wwii'),
-  ev(1943, 'ussr', 7, '1943年7月5日—8月23日', '库尔斯克战役', '苏军进一步掌握战略主动权。', '[[germany|德国]]对库尔斯克突出部发动进攻，苏军防御成功后展开反攻。战役进一步削弱了德国在东线的进攻能力。', '战役', ['stalin', 'germany'], 'wwii'),
-  ev(1943, 'usa', 11, '1943年11月28日—12月1日', '德黑兰会议', '三国首脑协调欧洲战争。', '[[roosevelt|罗斯福]]、[[churchill|丘吉尔]]与[[stalin|斯大林]]首次共同举行首脑会议，重点讨论欧洲第二战场及战后安排。', '外交', ['roosevelt', 'churchill', 'stalin', 'ussr', 'britain'], 'state'),
-  ev(1943, 'france', 6, '1943年6月3日', '法国民族解放委员会成立', '在阿尔及尔整合抵抗力量。', '法国民族解放委员会在阿尔及尔成立，[[degaulle|戴高乐]]等参与领导，成为重建法国国家权力的重要机构。', '政治', ['degaulle'], 'iwm'),
-  ev(1944, 'britain', 6, '1944年6月6日', '盟军诺曼底登陆', '欧洲西线第二战场开辟。', '英国、[[usa|美国]]、加拿大等盟军在法国诺曼底登陆，开启解放西北欧的战役。[[china|中国]]此时正处于豫湘桂战役的艰难阶段。', '战役', ['usa', 'france', 'china', 'churchill'], 'iwm'),
-  ev(1944, 'germany', 7, '1944年7月20日', '刺杀希特勒未遂', '德国内部反纳粹密谋失败。', '德国军官等策划以炸弹刺杀[[hitler|希特勒]]，行动失败，随后多人遭处决。战争仍继续走向纳粹政权的覆亡。', '政治', ['hitler'], 'wwii'),
-  ev(1944, 'japan', 7, '1944年7月9日', '塞班岛战役结束', '美军获得逼近日本本土的基地。', '[[usa|美军]]占领塞班岛，使对日本本土进行远程战略轰炸获得新的基地。日本国内政局随失败而发生变化。', '战役', ['usa', 'hirohito'], 'wwii'),
-  ev(1944, 'ussr', 6, '1944年6月22日起', '“巴格拉季昂”行动', '苏军发动大规模夏季攻势。', '苏军在白俄罗斯地区展开进攻，重创[[germany|德国]]中央集团军群，随后继续向西推进。', '战役', ['stalin', 'germany'], 'wwii'),
-  ev(1944, 'usa', 6, '1944年6月6日', '美军参加诺曼底登陆', '跨越海峡，向欧洲大陆进军。', '美军与[[britain|英国]]、加拿大等盟军联合登陆[[france|法国]]诺曼底，西线攻势与[[ussr|苏军]]东线反攻共同压缩德国控制区。', '战役', ['britain', 'france', 'ussr'], 'wwii'),
-  ev(1944, 'france', 8, '1944年8月25日', '巴黎解放', '占领下的法国首都重获自由。', '法国抵抗力量与盟军解放巴黎。[[degaulle|戴高乐]]返回首都，法国国家权力重建进入新的阶段。', '战役', ['degaulle', 'usa'], 'iwm'),
-  ev(1945, 'britain', 5, '1945年5月8日', '欧洲胜利日', '英国庆祝欧洲战事结束。', '[[germany|德国]]无条件投降在欧洲生效，[[churchill|丘吉尔]]向全国宣布胜利。对[[japan|日本]]的战争此时仍未结束。', '外交', ['churchill', 'germany', 'japan'], 'iwm'),
-  ev(1945, 'britain', 7, '1945年7月26日', '工党赢得大选', '艾德礼接替丘吉尔任首相。', '英国大选结果公布，工党获胜，艾德礼接替[[churchill|丘吉尔]]。英国的战后重建政策由此进入新的阶段。', '政治', ['churchill'], 'iwm'),
-  ev(1945, 'germany', 5, '1945年5月8日23:01（中欧时间）', '德国无条件投降生效', '纳粹统治与欧洲战争走向终结。', '德国投降书规定停止作战的时间为5月8日23:01中欧时间，对应莫斯科5月9日。因此西欧通常纪念5月8日，[[ussr|苏联]]及其后继纪念传统采用5月9日。[[hitler|希特勒]]已于4月30日自杀。', '外交', ['hitler', 'ussr'], 'wwii'),
-  ev(1945, 'japan', 8, '1945年8月6日 · 8月9日', '广岛与长崎原子弹轰炸', '战争末期的巨大人道灾难。', '[[usa|美国]]先后向广岛和长崎投下原子弹，造成大量平民伤亡及长期辐射伤害。8月15日日本宣布接受《波茨坦公告》。', '战役', ['usa', 'truman'], 'wwii'),
-  ev(1945, 'japan', 9, '1945年9月2日', '签署投降书', '在“密苏里”号上正式向盟国投降。', '日本代表在东京湾[[usa|美国]]战列舰“密苏里”号上签署投降书，[[china|中国]]及其他盟国代表参加受降。正式签署与8月15日的广播宣布是不同节点。', '外交', ['usa', 'china', 'hirohito'], 'china'),
-  ev(1945, 'ussr', 2, '1945年2月4日—11日', '雅尔塔会议', '商讨战后欧洲与苏联对日参战。', '[[stalin|斯大林]]、[[roosevelt|罗斯福]]与[[churchill|丘吉尔]]在雅尔塔会晤，商讨战后欧洲秩序、联合国与苏联对日参战等议题。', '外交', ['stalin', 'roosevelt', 'churchill'], 'state'),
-  ev(1945, 'ussr', 8, '1945年8月8日（宣战）· 9日（进攻）', '苏联对日宣战并出兵东北', '对关东军展开大规模进攻。', '苏联8月8日对[[japan|日本]]宣战，9日向中国东北等地区的日军发动进攻，重创关东军。这与中国持续抗战及太平洋战场攻势共同构成日本投降前的战争背景。', '战役', ['stalin', 'japan', 'china'], 'chronicle'),
-  ev(1945, 'usa', 4, '1945年4月12日', '罗斯福逝世，杜鲁门继任', '战争尚未结束，总统交接。', '[[roosevelt|罗斯福]]去世，副总统[[truman|杜鲁门]]继任。新总统随后参与波茨坦会议，并主持美国战争末期与战后政策。', '政治', ['roosevelt', 'truman'], 'state'),
-  ev(1945, 'usa', 6, '1945年6月26日', '《联合国宪章》签署', '为战后的国际合作建立框架。', '包括[[china|中国]]、[[usa|美国]]、[[britain|英国]]、[[ussr|苏联]]与[[france|法国]]在内的代表在旧金山签署《联合国宪章》。宪章于10月24日生效。', '外交', ['china', 'britain', 'ussr', 'france'], 'state'),
-  ev(1945, 'france', 5, '1945年5月8日', '法国迎来欧洲胜利', '从占领与抵抗走向重建。', '[[germany|德国]]投降，欧洲战事结束。法国在[[degaulle|戴高乐]]领导的临时政府下继续重建国家机构，并参与战后国际秩序。', '外交', ['germany', 'degaulle'], 'iwm'),
+  ...events1910,
+  ...events1911,
+  ...events1912,
+  ...events1913,
+  ...events1914,
+  ...events1915,
+  ...events1916,
+  ...events1917,
+  ...events1918,
+  ...events1919,
+  ...events1920,
+  ...events1921,
+  ...events1922,
+  ...events1923,
+  ...events1924,
+  ...events1925,
+  ...events1926,
+  ...events1927,
+  ...events1928,
+  ...events1929,
+  ...events1930,
+  ...events1931,
+  ...events1932,
+  ...events1933,
+  ...events1934,
+  ...events1935,
+  ...events1946,
+  ...events1947,
+  ...events1948,
+  ...events1950,
+  ...events1936,
+  ...events1937,
+  ...events1938,
+  ...events1939,
+  ...events1940,
+  ...events1941,
+  ...events1942,
+  ...events1943,
+  ...events1944,
+  ...events1945,
   // 王朝长卷采用代表性节点；远古年代保留其真实精度。
   ev(-2070, 'china', 1, '约公元前2070年（传统纪年）', '夏：早期王朝的历史记忆', '禹、启与早期国家的形成。', '传世文献将[[xia|夏]]视为中国早期王朝，叙述禹治水及启继位的故事。约前2070年的起年是传统纪年方案，不是精确到年的同期记录。夏与考古文化的具体对应仍有学术讨论。', '政治', ['xia'], 'ancient', { featured: true }),
   ev(-2070, 'egypt', 1, '约公元前21世纪', '第一中间期的埃及', '尼罗河流域经历分裂与重整。', '古埃及在这一时期经历古王国结束后的政治分裂。约前2055年，中王国时期开始。此处用世纪和约年呈现，避免把考古分期误写成精确日期。', '政治', ['egypt'], 'ancient'),
@@ -459,16 +545,7 @@ export const events: HistoryEvent[] = [
   ev(1644, 'britain', 7, '1644年7月2日', '马斯顿荒原战役', '英国内战中的重要战斗。', '英国此时仍是英格兰、苏格兰等王国，尚未形成1707年的大不列颠王国。英国内战中议会派及苏格兰盟军在马斯顿荒原取得胜利。', '战役', [], 'ancient'),
   ev(1644, 'france', 1, '公元1644年', '路易十四幼年时期', '法国处于摄政与三十年战争。', '路易十四于1643年即位，1644年仍由摄政与马扎然掌握主要政治事务。法国继续参与三十年战争。', '政治', [], 'ancient'),
   ev(1644, 'ottoman', 1, '公元1644年', '易卜拉欣统治时期', '奥斯曼帝国仍横跨欧亚。', '奥斯曼帝国此时由易卜拉欣统治，次年与威尼斯的克里特战争爆发。此节点为同期概况。', '政治', [], 'ancient'),
-  ev(1912, 'china', 1, '1912年1月1日', '中华民国临时政府成立', '孙中山就任临时大总统。', '[[roc|中华民国]]临时政府在南京成立。2月12日清帝退位，帝制结束；共和制度的建立此后仍面对复杂的政治与军事挑战。', '政治', ['roc', 'qing'], 'ancient', { featured: true }),
-  ev(1912, 'britain', 4, '1912年4月15日', '“泰坦尼克”号沉没', '现代技术与安全制度的一次惨痛警示。', '英国邮轮“泰坦尼克”号在北大西洋撞冰山后沉没，造成大量人员死亡，推动国际海事安全制度的改进。', '文化', [], 'ancient'),
-  ev(1912, 'germany', 1, '公元1912年', '德意志帝国时期', '欧洲大国竞争持续。', '德国此时由威廉二世统治，与英国等国的军备和外交竞争不断加剧。此节点为同期概况。', '政治', [], 'ancient'),
-  ev(1912, 'japan', 7, '1912年7月30日', '明治天皇去世，大正时代开始', '日本进入新的年号时期。', '明治天皇去世，嘉仁即位，年号改为大正。日本国家制度与对外扩张在此后继续发展。', '政治', [], 'ancient'),
-  ev(1912, 'usa', 11, '1912年11月5日', '威尔逊赢得总统选举', '美国总统选举与进步时代。', '伍德罗·威尔逊赢得总统选举，于1913年就任。此后美国在第一次世界大战中角色发生重大变化。', '政治', [], 'ancient'),
-  ev(1949, 'china', 10, '1949年10月1日', '中华人民共和国成立', '开国大典，历史翻开新的篇章。', '[[mao|毛泽东]]在北京天安门城楼宣告[[prc|中华人民共和国]]中央人民政府成立，举行开国大典。中国政治与社会进入新的历史阶段。', '政治', ['mao', 'prc', 'zhouenlai'], 'ancient', { featured: true }),
-  ev(1949, 'usa', 4, '1949年4月4日', '北大西洋公约签署', '战后国际关系进入新的阵营格局。', '美国、英国、法国等12国签署《北大西洋公约》，建立北约。它成为冷战时期西方安全体系的重要组成部分。', '外交', ['britain', 'france', 'truman'], 'state'),
-  ev(1949, 'ussr', 8, '1949年8月29日', '苏联首次原子弹试验', '核武器竞争进入新阶段。', '苏联进行首次成功的原子弹试验，美国的核武器垄断结束，冷战安全格局发生变化。', '政治', ['stalin', 'usa'], 'state'),
-  ev(1949, 'britain', 4, '1949年4月4日', '英国加入北约', '战后欧洲安全合作。', '英国与[[usa|美国]]、[[france|法国]]等国签署北大西洋公约。', '外交', ['usa', 'france'], 'state'),
-  ev(1949, 'france', 4, '1949年4月4日', '法国成为北约创始成员', '欧洲战后重建与安全安排。', '法国参与建立北约，同时继续在战后国内外政策中探索自己的位置。', '外交', ['usa', 'britain'], 'state'),
+  ...events1949,
 ]
 
 for (const item of events) {
@@ -491,6 +568,9 @@ export const yearChapters: Record<number, { name: string; line: string }> = {
   1945: { name: '山河重光', line: '八年全面抗战迎来胜利，让牺牲被铭记，让和平被珍惜。' },
 }
 export function countriesFor(era: Era, year: number): CountryId[] {
+  // 1910 年起按年度名单跟踪：入选看世界主舞台影响力，列序看与中国关联度。
+  const yearly = yearCountryOrder[year]
+  if (yearly) return yearly
   if (era.id !== 'war') return era.world
   // 中国固定在首位，其余按当年与中国关系的密切程度排列。
   const orders: Record<number, CountryId[]> = {
@@ -526,9 +606,9 @@ export function eventDisplayDay(event: HistoryEvent) {
   if (period === '下旬') return new Date(event.year, event.month, 0).getDate()
   return 15
 }
-// 同一天内按政治、军事、战役、外交、经济、文化、社会排序；同类别保持资料录入顺序。
+// 同一天内按政治、军事、战役、外交、经济、文化、科技、社会排序；同类别保持资料录入顺序。
 const categoryOrder: Record<Category, number> = {
-  '政治': 0, '军事': 1, '战役': 2, '外交': 3, '经济': 4, '文化': 5, '社会': 6,
+  '政治': 0, '军事': 1, '战役': 2, '外交': 3, '经济': 4, '文化': 5, '科技': 6, '社会': 7,
 }
 export function dateOrder(event: HistoryEvent) {
   return event.month * 100 + eventDisplayDay(event) + (event.precision === 'month' ? .5 : 0) + categoryOrder[event.category] / 100

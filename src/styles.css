@@ -334,6 +334,7 @@ svg { flex-shrink: 0; }
 .category-tag i { width: 3px; height: 3px; background: #9c8c68; transform: rotate(45deg); }
 .category-战役 { color: #b29d87; }.category-战役 i { background: #a37a62; }
 .category-外交 { color: #91abac; }.category-外交 i { background: #7ea7a7; }
+.category-科技 { color: #8fa6b5; }.category-科技 i { background: #6f93a8; }
 .card-entities { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .entity-chip { color: #b9b69c; display: inline-flex; gap: 5px; align-items: center; font-size: 10px; padding: 6px 8px; background: #ffffff04; border: 1px solid #a6a78622; border-radius: 2px; }
 .entity-chip.compact { padding: 0; background: none; border: 0; font-size: 8px; gap: 3px; color: #8ea2a1; }

@@ -175,7 +175,7 @@ export function* staticPages(): Generator<{ path: string; html: string }> {
       const selected = group.items.filter(item => item.country === id)
       if (selected.length < 2) continue
       const country = countryName(id, group.year), name = `${country}${yearLabel(group.year)}${group.month}月活动`, path = countryMonthPath(id, group.year, group.month)
-      yield emit({ path, title: `${name} · 浩汉`, description: `${name}共${selected.length}条已收录记录，按原文日期及精度浏览政治、军事、外交、经济、文化与社会活动，查看直接来源及核验说明。`,
+      yield emit({ path, title: `${name} · 浩汉`, description: `${name}共${selected.length}条已收录记录，按原文日期及精度浏览政治、军事、外交、经济、文化、科技与社会活动，查看直接来源及核验说明。`,
         crumbs: [homeCrumb, { name: '国家与文明', path: '/countries/' }, { name: entities[id].name, path: countryPath(id) }, { name: `${yearLabel(group.year)}${group.month}月`, path }],
         entity: collectionEntity(name, selected), body: <><EventList items={selected} /><TrustNote /></>,
       })
@@ -240,7 +240,7 @@ export function* staticPages(): Generator<{ path: string; html: string }> {
   yield emit({ path: '/sources/', title: '史料、纪年与核验说明 · 浩汉', description: '了解浩汉历史档案的资料来源、日期精度、引用方法与覆盖限制。区分定日、跨日、约日、待核和月级记录，保留原始史料与二手资料的差别。',
     crumbs: [homeCrumb, { name: '史料与纪年说明', path: '/sources/' }],
     body: <article className="prose">
-      <section><h2>这份档案覆盖什么？</h2><p>以中国历史为主线，连接同时代世界。1937年全年有八国787条活动，1936年9—12月另有八国103条活动；1937—1945年为全面抗战大事记，其他年代主要为代表性节点和同期概况。现有样本对政治军事活动的覆盖较密，经济、文化、普通民众与其他地区仍有缺口。</p><p>抗日战争自1931年开始持续十四年；1937—1945年的八年是全面抗战阶段。人物生平独立编写，不由当前事件列表拼接；部分人物只有档案简介，不能视为完整人生。</p></section>
+      <section><h2>这份档案覆盖什么？</h2><p>以中国历史为主线，连接同时代世界。1910年收录中、日、俄、英、德、法、美、朝、意、奥匈、奥斯曼十一国101条活动，按政治、军事、经济、文化、科技、社会、外交、战役八类编排；1937年全年有八国787条活动，1936年9—12月另有八国103条活动；1937—1945年为全面抗战大事记，其他年代主要为代表性节点和同期概况。现有样本对政治军事活动的覆盖较密，经济、文化、普通民众与其他地区仍有缺口。</p><p>抗日战争自1931年开始持续十四年；1937—1945年的八年是全面抗战阶段。人物生平独立编写，不由当前事件列表拼接；部分人物只有档案简介，不能视为完整人生。</p></section>
       <section><h2>如何理解历史日期？</h2><p>近代日期按所引史料的公历或当地日历记载，未统一换算为一个全球时区。远古保留约年、世纪和有争议的纪年。月初、中旬、下旬与月级记录在交互时间轴的邻近展示位置不表示已经确定的发生日。</p><p>定日、跨日、约日、日期待核和月级分别保留。报纸刊出、文书署日、会议举行、政策通过、实际施行和经费到账不能互相替代。跨日进程不改写为每天新发生的事件；日期有异时不人为消除分歧。</p></section>
       <section><h2>来源与核验层级</h2><p>资料包括政府与机构档案、法律和议会记录、图书馆目录、博物馆年表、专业研究、报刊及辅助百科资料。每条记录展示对应出处，正文保留“全文已读”“目录依据”“单一来源”“原件待核”及日期冲突等原有说明。</p><p>列出链接不等于原始档案中的所有细节都已校读，也不等于多个来源独立交叉证明。史料中的当事人主张、司法指控、传闻和宣传不自动当作事实。引用时应同时保留相关限制，并核对原始资料。</p></section>
       <section><h2>人物身份与生卒资料</h2><p>姓名相近或同名者按文书、职务与语境区分。生卒未详、年份异文和具体日期分歧原样保留，不按同名资料拼接经历。部分人物由演职员表、访客日志、署名或救援站史识别，只提供明确注明缺口的档案简介。</p></section>

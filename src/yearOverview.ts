@@ -2,7 +2,7 @@ import { dateOrder, formatYear } from './data'
 import type { Category, CountryId, HistoryEvent } from './data'
 import { annualNarratives, topicalNarratives } from './annualNarratives'
 
-export const overviewCategories: Category[] = ['政治', '军事', '经济', '文化', '社会', '外交', '战役']
+export const overviewCategories: Category[] = ['政治', '军事', '经济', '文化', '科技', '社会', '外交', '战役']
 
 export interface YearOverview {
   country: CountryId

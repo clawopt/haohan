@@ -17,14 +17,23 @@ export function countryName(id: CountryId, year: number) {
   if (id === 'britain' && year < 1707) return '英格兰'
   if (id === 'rome' && year > 395 && year !== 420) return '东罗马'
   if (id === 'greece' && year > -1100) return '希腊地区'
+  // 1910 年起的政权更名：同一地理国家在不同年份使用当时的政权称谓。
+  if (id === 'russia') return year <= 1917 ? '俄罗斯帝国' : '苏俄'
+  if (id === 'germany') {
+    if (year <= 1918) return '德意志帝国'
+    if (year <= 1932) return '魏玛德国'
+    if (year <= 1945) return '纳粹德国'
+    return '德国'
+  }
+  if (id === 'korea' && year >= 1910 && year <= 1945) return '朝鲜（日据时期）'
   return entities[id].name
 }
 const english: Partial<Record<CountryId, string>> = {
   china: 'CHINA', britain: 'BRITAIN', germany: 'GERMANY', japan: 'JAPAN', korea: 'KOREA', ussr: 'SOVIET UNION',
   usa: 'UNITED STATES', france: 'FRANCE', egypt: 'ANCIENT EGYPT', greece: 'AEGEAN WORLD',
-  rome: 'ROME', abbasid: 'ABBASID', ottoman: 'OTTOMAN',
+  rome: 'ROME', abbasid: 'ABBASID', ottoman: 'OTTOMAN', russia: 'RUSSIA', italy: 'ITALY', austriahungary: 'AUSTRIA-HUNGARY',
 }
-const categories: ('全部' | Category)[] = ['全部', '政治', '军事', '经济', '文化', '社会', '外交', '战役']
+const categories: ('全部' | Category)[] = ['全部', '政治', '军事', '经济', '文化', '科技', '社会', '外交', '战役']
 
 function Atmosphere({ active, theme }: { active: boolean; theme: Era['theme'] }) {
   const ref = useRef<HTMLCanvasElement>(null)

@@ -42,7 +42,7 @@ const special: [string, string, string][] = [
 const countryNames: Record<CountryId, string> = {
   china: '中国', britain: '英国', germany: '德国', japan: '日本', korea: '朝鲜', ussr: '苏联', usa: '美国',
   france: '法国', egypt: '古埃及', greece: '爱琴文明', rome: '罗马', persia: '波斯',
-  abbasid: '阿拔斯王朝', ottoman: '奥斯曼帝国',
+  abbasid: '阿拔斯王朝', ottoman: '奥斯曼帝国', russia: '俄国', italy: '意大利', austriahungary: '奥匈帝国',
 }
 const countryTopics: Record<string, TopicDefinition> = Object.fromEntries([
   ...special.map(([id, name, description]) => ({ id, name, description })),

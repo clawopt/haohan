@@ -16,7 +16,11 @@ import { archiveHref, eventPath, isPlainClick, personPath } from './site'
 import { nearestTopicYear, topicYears } from './topicTimeline'
 
 type Overlay = 'search' | 'people' | 'saved' | 'eras' | 'sources' | 'about' | HistoryEvent | null
-const eraForYear = (year: number) => year >= 1937 && year <= 1945 ? eras.find(item => item.id === 'war') : eras.find(item => item.year === year)
+const eraForYear = (year: number) =>
+  year >= 1937 && year <= 1945 ? eras.find(item => item.id === 'war')
+  : year >= 1910 && year <= 1935 ? eras.find(item => item.id === 'modern')
+  : year >= 1946 && year <= 1948 ? eras.find(item => item.id === 'postwar')
+  : eras.find(item => item.year === year)
 
 function useFocusScope(active: boolean, close: () => void) {
   const ref = useRef<HTMLDivElement>(null)
@@ -326,7 +330,7 @@ export default function App() {
         selectEra(targetEra, resolvedYear, validTopic)
         const targetMonth = Number(params.get('month'))
         const targetCategory = params.get('category') as Category | null
-        const resolvedCategory = targetCategory && ['政治', '军事', '经济', '文化', '社会', '外交', '战役'].includes(targetCategory) ? targetCategory : '全部'
+        const resolvedCategory = targetCategory && ['政治', '军事', '经济', '文化', '科技', '社会', '外交', '战役'].includes(targetCategory) ? targetCategory : '全部'
         if (resolvedYear === targetYear && params.has('month') && targetMonth >= 1 && targetMonth <= 12) selectMonth(targetMonth)
         else if (resolvedYear === targetYear && params.get('view') === 'records') {
           setView('records')
